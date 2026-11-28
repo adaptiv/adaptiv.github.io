@@ -27,7 +27,7 @@ Jekyll publishes every file in the repo root that is not listed under `exclude` 
 
 `jekyll-seo-tag` and `jekyll-sitemap` are enabled under `plugins` in `_config.yml`; both ship with the `github-pages` gem. `{% seo %}` in `_includes/head.html` writes the title, description, canonical URL, Open Graph tags and JSON-LD. The start page title is `title | tagline` from `_config.yml`; other pages get `page title | Adaptiv`, so give a new page `title` and `description` in its front matter, or it falls back to the site-wide ones. The sitemap plugin generates `sitemap.xml` and `robots.txt`; a page opts out with `sitemap: false` in its front matter, as `404.html` does.
 
-Custom plugins in `_plugins/` do not run in that build, nor locally under the `github-pages` gem. The live `style.css` contains the unconverted output of the `hex_to_rgb` filter (`rgba(62822d, .9)`), and the `localize` date filter is commented out in `_layouts/post.html`. Do not build features on `_plugins/` or `_locales/`.
+Custom plugins in `_plugins/` do not run in that build, nor locally under the `github-pages` gem, so the repo has none. Do not add any; write the logic in Liquid instead, as the month names in `_includes/accounting.html` do.
 
 ## Structure
 
@@ -53,4 +53,4 @@ Running text is 17px in the body color (`secondary-dark`), set once on `p` in `a
 
 ## Leftovers from the theme
 
-`mail/contact_me.php`, `js/contact_me.js` and `js/jqBootstrapValidation.js` belong to the theme's contact form. The contact section has no form, and GitHub Pages does not run PHP. The `#portfolio` rules in `agency.css` have no matching section either.
+`mail/contact_me.php`, `js/contact_me.js` and `js/jqBootstrapValidation.js` belong to the theme's contact form. The contact section has no form, and GitHub Pages does not run PHP.
